@@ -14,15 +14,15 @@ class Erectl < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/Erebine/binaries/releases/download/v3.7.1/erectl-Darwin-arm64"
-      sha256 "ae2bd9c212e124207d5d9dbb7794f16856b7aee73a051d141c4140f457a3d1c7"
+      url "https://github.com/Erebine/binaries/releases/download/v3.7.2/erectl-Darwin-arm64"
+      sha256 "89971ba1c01f296b330690245b0a4b09097e327d9e5ff5899412e3d7049ac60c"
     end
     # There is no Intel macOS build. Homebrew loads a formula only when
     # it has a url for the running system, so this repeats the arm64
     # block and an Intel Mac stops on the arm64 requirement above.
     on_intel do
-      url "https://github.com/Erebine/binaries/releases/download/v3.7.1/erectl-Darwin-arm64"
-      sha256 "ae2bd9c212e124207d5d9dbb7794f16856b7aee73a051d141c4140f457a3d1c7"
+      url "https://github.com/Erebine/binaries/releases/download/v3.7.2/erectl-Darwin-arm64"
+      sha256 "89971ba1c01f296b330690245b0a4b09097e327d9e5ff5899412e3d7049ac60c"
     end
   end
 
@@ -30,12 +30,12 @@ class Erectl < Formula
     depends_on "patchelf" => :build
 
     on_intel do
-      url "https://github.com/Erebine/binaries/releases/download/v3.7.1/erectl-Linux-x86_64"
-      sha256 "bde7efd20540d75a7da077cc522cb27212dbc150fffb52d1ece476f2e06aea53"
+      url "https://github.com/Erebine/binaries/releases/download/v3.7.2/erectl-Linux-x86_64"
+      sha256 "44af30bc960986b0b054f2d67590d5d0aed0425e69da6d41e5a5afba19843cb5"
     end
     on_arm do
-      url "https://github.com/Erebine/binaries/releases/download/v3.7.1/erectl-Linux-aarch64"
-      sha256 "34612ce2d000cd3ed0f03c0bd2e5185868cdebdf8de3a40d16856c3887305be0"
+      url "https://github.com/Erebine/binaries/releases/download/v3.7.2/erectl-Linux-aarch64"
+      sha256 "27d3b28fa257744cee63776ef5a751735bf8a8efd817834b0c72c2cd75008ec6"
     end
   end
 
