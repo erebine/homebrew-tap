@@ -17,15 +17,15 @@ class ErebineEem < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/Erebine/binaries/releases/download/v3.8.0/erebine-eem-Darwin-arm64"
-      sha256 "88ec808aeb27191f198465a212d6cac9e9ca1b85a814b7f0f8ee194398f4e4eb"
+      url "https://github.com/Erebine/binaries/releases/download/v3.8.1/erebine-eem-Darwin-arm64"
+      sha256 "33df8352d81b89147975bdec380c5f3795e6bf5b7839ac889207f776152a0f08"
     end
     # There is no Intel macOS build. Homebrew loads a formula only when
     # it has a url for the running system, so this repeats the arm64
     # block and an Intel Mac stops on the arm64 requirement above.
     on_intel do
-      url "https://github.com/Erebine/binaries/releases/download/v3.8.0/erebine-eem-Darwin-arm64"
-      sha256 "88ec808aeb27191f198465a212d6cac9e9ca1b85a814b7f0f8ee194398f4e4eb"
+      url "https://github.com/Erebine/binaries/releases/download/v3.8.1/erebine-eem-Darwin-arm64"
+      sha256 "33df8352d81b89147975bdec380c5f3795e6bf5b7839ac889207f776152a0f08"
     end
   end
 
@@ -33,12 +33,12 @@ class ErebineEem < Formula
     depends_on "patchelf" => :build
 
     on_intel do
-      url "https://github.com/Erebine/binaries/releases/download/v3.8.0/erebine-eem-Linux-x86_64"
-      sha256 "8e677eead1dad8389ae27b581e9a8b07a91c3f3d027c8b07e21f6fba296fa83f"
+      url "https://github.com/Erebine/binaries/releases/download/v3.8.1/erebine-eem-Linux-x86_64"
+      sha256 "78f5f44ec6e3f560ad97bd7e35e815df37740e866df98d6e3191524c78d4da45"
     end
     on_arm do
-      url "https://github.com/Erebine/binaries/releases/download/v3.8.0/erebine-eem-Linux-aarch64"
-      sha256 "03db44d3b7680bbadb425437e4c4a0366cb502df0f459da3762f03524e00a694"
+      url "https://github.com/Erebine/binaries/releases/download/v3.8.1/erebine-eem-Linux-aarch64"
+      sha256 "6240473cb84dcd3863ca7b3b802f08a509742e7ccadf49d3509bf1050fcec2e1"
     end
   end
 
