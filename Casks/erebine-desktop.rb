@@ -2,8 +2,8 @@
 # Prebuilt Erebine app (Erebine.app) from Erebine/binaries releases.
 # Pin to the latest stable release with scripts/update-formulas.sh.
 cask "erebine-desktop" do
-  version "3.8.1"
-  sha256 "225729f36ae62c0c682ebc2b4995d762d45ef584fe35839300384bb33ab89753"
+  version "3.9.0"
+  sha256 "4190147825f1c33e4f6ba51c21a430bb29097d448c2b1c498dfe1a219b7d112a"
 
   url "https://github.com/Erebine/binaries/releases/download/v#{version}/Erebine-Desktop-v#{version}.dmg"
   name "Erebine"
