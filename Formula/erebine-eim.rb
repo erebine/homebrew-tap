@@ -11,6 +11,8 @@ class ErebineEim < Formula
   depends_on "zeromq"
   depends_on "zstd"
 
+  uses_from_macos "curl"
+
   on_macos do
     depends_on arch: :arm64
 
@@ -42,11 +44,11 @@ class ErebineEim < Formula
 
   def install
     binary = Dir["erebine-eim-*"].first
-    # The Linux build finds libzmq and libzstd by soname in the loader's
+    # The Linux build finds libzmq, libzstd and libcurl by soname in the loader's
     # default path, where Homebrew's are not: add their opt directories to
     # its RUNPATH, after the $ORIGIN the build set.
     if OS.linux?
-      rpath = %w[zeromq zstd].map { |dep| formula_opt_lib(dep) }.join(":")
+      rpath = %w[zeromq zstd curl].map { |dep| formula_opt_lib(dep) }.join(":")
       system "patchelf", "--add-rpath", rpath, binary
     end
     bin.install binary => "erebine-eim"

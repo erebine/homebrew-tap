@@ -50,7 +50,7 @@ brew trust erebine/tap
 | Formula | Installs | Platform | Dependencies |
 | --- | --- | --- | --- |
 | `erectl` | `erectl` | macOS arm64, Linux x86_64 and aarch64 | zstd; curl on Linux |
-| `erebine-eim` | `erebine-eim`, linked as `erebine-eim-agent` | macOS arm64, Linux x86_64 and aarch64 | zeromq, zstd |
+| `erebine-eim` | `erebine-eim`, linked as `erebine-eim-agent` | macOS arm64, Linux x86_64 and aarch64 | zeromq, zstd; curl on Linux |
 | `erebine-eem` | `erebine-eem`, linked as `erebine-eem-agent` | macOS arm64, Linux x86_64 and aarch64 | zeromq, zstd; curl on Linux |
 
 There is no Intel macOS build. On an Intel Mac each formula stops before it
