@@ -77,10 +77,10 @@ Documentation for running the binaries can be found in the
 
 ## Erebine app
 
-The `erebine-desktop` cask installs the Erebine app (`Erebine.app`) from the
-DMG a release carries. It needs macOS 26 (Tahoe) or later on Apple silicon.
-The DMG is built and signed on a Mac, so it can lag the CI-built binaries;
-the cask is re-pinned only when the release has one.
+The `erebine-desktop` cask installs the Erebine app (`Erebine.app`). It needs
+macOS 26 (Tahoe) or later on Apple silicon. The app has releases of its own in
+[Erebine/binaries](https://github.com/Erebine/binaries), tagged
+`desktop-macos-vX.Y.Z`, so its version can differ from the formulas'.
 
 ``` shell
 brew install --cask erebine/tap/erebine-desktop
@@ -88,7 +88,7 @@ brew install --cask erebine/tap/erebine-desktop
 
 ## Updating formulas (maintainers)
 
-After a new release of Erebine/binaries, run the "Pin formulas to release"
+After a new release of Erebine/binaries, the app's own included, run the "Pin formulas to release"
 GitHub Actions workflow, which pins, checks and commits to `main`. Or do
 the same by hand:
 
@@ -98,7 +98,8 @@ scripts/check-license.sh
 git commit -am "pin formulas and cask to <version>"
 ```
 
-The script resolves the latest stable tag, downloads each asset, and
+The script resolves the latest stable tag for the formulas and the newest
+`desktop-macos-vX.Y.Z` for the cask (`DESKTOP_TAG` names another), downloads each asset, and
 rewrites the url and sha256 of every formula block that installs it (on
 macOS, the on_arm block and the on_intel block that repeats it), and the
 version and sha256 of the cask (its url interpolates the version). An asset

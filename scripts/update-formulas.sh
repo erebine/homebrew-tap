@@ -1,6 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# Pin every formula and the cask to the latest stable Erebine/binaries release.
+# Pin every formula to the latest stable Erebine/binaries release, and the cask
+# to the newest release of Erebine Desktop there.
 #
 # Resolves the latest release tag, downloads each asset, and rewrites each
 # formula block's url and sha256 (Homebrew reads the version from the url's
@@ -21,7 +22,9 @@
 # fails until then.
 #
 # Env:
-#   TAG       release tag to pin (default: latest stable release)
+#   TAG       release tag to pin the formulas to (default: latest stable release)
+#   DESKTOP_TAG  release tag to pin the cask to (default: the newest
+#             desktop-macos-vX.Y.Z; it is never the latest stable release)
 #   GH_TOKEN  optional GitHub token for API/download requests
 set -euo pipefail
 
@@ -40,6 +43,15 @@ if [ -z "${TAG:-}" ]; then
 fi
 [ -n "$TAG" ] || { echo "could not resolve the latest release tag"; exit 1; }
 VERSION="${TAG#v}"
+
+# Erebine Desktop has releases of its own, desktop-macos-vX.Y.Z, on its own
+# schedule. The list is newest first; the version decides all the same, since a
+# fix to an older version can be published after a newer one.
+if [ -z "${DESKTOP_TAG:-}" ]; then
+  DESKTOP_TAG="$(curl -fsSL ${AUTH[@]+"${AUTH[@]}"} \
+    "https://api.github.com/repos/${REPO}/releases?per_page=100" \
+    | sed -n 's/.*"tag_name": *"\(desktop-macos-v[0-9][0-9.]*\)".*/\1/p' | sort -V | tail -1)"
+fi
 
 sha256() {
   if command -v sha256sum >/dev/null 2>&1; then
@@ -152,13 +164,17 @@ for name in erectl erebine-eim erebine-eem; do
   done
 done
 
-# The DMG is built and signed on a Mac, so it can lag the CI-built binaries
-# or be missing from a release cut on a Linux host alone (v2.0.0 and v2.0.1
-# carry none; v2.0.2 onwards do). Its file name carries the full tag
-# (Erebine-Desktop-v2.2.1.dmg), not the bare version, so the block is found
-# by the name's shape rather than by the name itself.
-echo "==> erebine-desktop cask (${TAG})"
-pin "$CASK" '^Erebine-Desktop-.*[.]dmg$' "Erebine-Desktop-${TAG}.dmg"
+# The DMG's file name carries the version with its v (Erebine-Desktop-v4.3.0.dmg),
+# so the block is found by the name's shape rather than by the name itself.
+FORMULAS_TAG="$TAG"
+if [ -n "$DESKTOP_TAG" ]; then
+  echo "==> erebine-desktop cask (${DESKTOP_TAG})"
+  TAG="$DESKTOP_TAG" VERSION="${DESKTOP_TAG#desktop-macos-v}"
+  pin "$CASK" '^Erebine-Desktop-.*[.]dmg$' "Erebine-Desktop-v${VERSION}.dmg"
+  TAG="$FORMULAS_TAG"
+else
+  echo "    WARN: no desktop-macos release yet; the cask is left as is"
+fi
 
 # Tell a GitHub Actions caller which tag was pinned, so the commit can name it.
 if [ -n "${GITHUB_OUTPUT:-}" ]; then

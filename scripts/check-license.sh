@@ -163,7 +163,7 @@ check_ruby_file() {
     tag="${tag%%/*}"
     if [ -z "$version" ]; then
       echo "ok   $rel: version ${tag#v} from tag $tag"
-    elif [ "$tag" != "v$version" ]; then
+    elif [ "$tag" != "v$version" ] && [ "$tag" != "desktop-macos-v$version" ]; then
       echo "FAIL $rel: version \"$version\" but url downloads from tag $tag"
       echo "     The license and checksum then describe a different build."
       failed=1
