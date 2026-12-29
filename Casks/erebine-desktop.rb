@@ -3,8 +3,8 @@
 # has releases of its own there, tagged desktop-macos-vX.Y.Z.
 # Pin to the newest of them with scripts/update-formulas.sh.
 cask "erebine-desktop" do
-  version "4.2.1"
-  sha256 "5143047470ec31b530b49fa0ec0deb88ae178d5086d3925d653d25ea03275294"
+  version "4.3.0"
+  sha256 "ef292c684a25493e7607f2c5c4518409a4c36d3d4aa6d186c99ab9a587bb10ee"
 
   url "https://github.com/Erebine/binaries/releases/download/desktop-macos-v#{version}/Erebine-Desktop-v#{version}.dmg"
   name "Erebine"
