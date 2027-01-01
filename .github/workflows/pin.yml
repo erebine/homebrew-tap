@@ -24,7 +24,7 @@ on:
 jobs:
   pin:
     name: Pin and commit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, light]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
